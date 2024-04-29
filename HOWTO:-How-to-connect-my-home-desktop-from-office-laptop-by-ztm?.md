@@ -157,7 +157,7 @@ admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office | jq
     "id": "498135ce-8342-4dca-a03e-92e3aa23d03a"
   },
   "bootstraps": [
-    "localhost:8888"
+    "52.53.170.7:8888"
   ]
 }
 ~~~
@@ -265,7 +265,7 @@ And verify result :
 ~~~
 caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home | jq
 {
-  "connected": false,
+  "connected": true,
   "errors": [],
   "name": "office-home",
   "ca": "-----BEGIN CERTIFICATE-----\nMIICoTCCAYkCFCdOGkhKqO7ZpAR3/8dgyIAZ89mLMA0GCSqGSIb3DQEBCwUAMA0x\nCzAJBgNVBAMMAmNhMB4XDTI0MDQyODE0MzgwMloXDTI1MDQyODE0MzgwMlowDTEL\nMAkGA1UEAwwCY2EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCeqgZt\n4tlY0hqwEWUO2UWoq/u5uO73TCRCjE/KDtHcOK0WKys9R+SpiQvu+k6WDS5bI1Ri\naT3rIui1W3OceFWDSFhz/gmuCtoBhk32iOqXIF2eVdeTwG8uMmvLi5iOwyYOKQ9j\n8Idla+aT5W9FOznjy/Br/2RJTrrCZBjSAGkPn5wi+XxBrJTOnctyGKE/clQcdlsN\n8uRKur2LepAfxgIPts6msRQsktSyTMMgGVYYSgWT9iwc2qRSXZpmKyZdy6izFgIP\n6dHtKo7ewLNPTN2ForSWSmoPuHhcYltZIz56zcDnO9r4R8pNvdIE2230nGvbWRbX\nDrQvQSnG+SHcC47FAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAFCEecdesV8CGiJo\n3tMNsnyq/XY6UnqV4fxF7/C1/4nzDup9amrM09DMJ1ZizL2dXEO2nQKuNx7QNJoT\nJ1gPM0MvmDrso3k7xdjf6s5cYWbEezJEB2PHkcY/Z/ujCn7ZtUhoWyMM1qbVFMvS\nwb0OfX7uE40U//2L2t0laYmZXjZoEFQEAc28+wy460HkMXS2y/Lwjoa/ik0GMZ+K\nIT5K9CRjO9Jrfb0jLEdXUqC2kTt6VRC5onT7uGm+yzfJDD5Q0zTzQGX92Fhge0hT\n0eAzQNxV48xuB1jbYzgaATwKl8hmmON5rDv3v3qx3sQeW4rgj9qCed1vwk4amYzW\nVo9wBzs=\n-----END CERTIFICATE-----\n",
