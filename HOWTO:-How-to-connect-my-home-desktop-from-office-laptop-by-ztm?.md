@@ -355,3 +355,15 @@ caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/endpoint
   }
 ]
 ~~~
+
+13. Verify and access home service 8080 on office macos :
+~~~
+caishu@caishu-macair4 ~ % curl -i http://localhost:8080/
+HTTP/1.1 200 OK
+content-length: 11
+connection: keep-alive
+
+Hi, there!
+~~~
+
+Yeah! It works.
