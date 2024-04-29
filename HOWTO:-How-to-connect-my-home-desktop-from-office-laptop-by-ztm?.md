@@ -331,3 +331,27 @@ admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office/endpoints
   }
 ]
 ~~~
+
+12. Create 'ports' on office Macos and point it to service 9090 on home Linux:
+~~~
+curl -s localhost:7777/api/meshes/office-home/endpoints/7900b5a5-a744-4019-b7d7-2966e3d7a68d/ports/0.0.0.0/tcp/18080 -d '{"target":{"service":"9090"}}'
+~~~
+
+And verify the result:
+~~~
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/endpoints/7900b5a5-a744-4019-b7d7-2966e3d7a68d/ports | jq
+[
+  {
+    "mesh": "office-home",
+    "protocol": "tcp",
+    "listen": {
+      "ip": "0.0.0.0",
+      "port": 18080
+    },
+    "target": {
+      "endpoint": null,
+      "service": "9090"
+    }
+  }
+]
+~~~
