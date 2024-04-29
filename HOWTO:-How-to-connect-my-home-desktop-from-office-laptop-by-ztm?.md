@@ -279,3 +279,28 @@ caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home | jq
   ]
 }
 ~~~
+
+We can verify both home Linux and office Mac are connected to ztm-hub:
+~~~
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/endpoints | jq
+[
+  {
+    "isLocal": false,
+    "id": "498135ce-8342-4dca-a03e-92e3aa23d03a",
+    "name": "home",
+    "ip": "13.60.3.130",
+    "port": 48254,
+    "heartbeat": 1714359925201,
+    "online": true
+  },
+  {
+    "isLocal": true,
+    "id": "7900b5a5-a744-4019-b7d7-2966e3d7a68d",
+    "name": "office",
+    "ip": "60.21.107.170",
+    "port": 20349,
+    "heartbeat": 1714359931913,
+    "online": true
+  }
+]
+~~~
