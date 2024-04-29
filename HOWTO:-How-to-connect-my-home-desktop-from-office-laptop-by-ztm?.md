@@ -1,4 +1,4 @@
-**I have a desktop running Ubuntu in my home, I want to access its' 8080 port from my office laptop(running macOS)**
+**I have a desktop running Ubuntu in my home, I want to access its' 9090 port from my office laptop(running macOS)**
 
 Follow this guide:
 
@@ -301,6 +301,33 @@ caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/endpoint
     "port": 20349,
     "heartbeat": 1714359931913,
     "online": true
+  }
+]
+~~~
+
+11. Create a 'service' on home Linux:
+~~~
+curl -s localhost:7777/api/meshes/home-office/endpoints/498135ce-8342-4dca-a03e-92e3aa23d03a/services/tcp/9090 -d '{"host":"localhost","port":9090}'
+~~~
+
+And verify result:
+~~~
+admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office/endpoints/498135ce-8342-4dca-a03e-92e3aa23d03a/services | jq
+[
+  {
+    "name": "9090",
+    "protocol": "tcp",
+    "endpoints": [
+      {
+        "id": "498135ce-8342-4dca-a03e-92e3aa23d03a",
+        "name": "home",
+        "isLocal": true
+      }
+    ],
+    "isDiscovered": true,
+    "isLocal": true,
+    "host": "localhost",
+    "port": 9090
   }
 ]
 ~~~
