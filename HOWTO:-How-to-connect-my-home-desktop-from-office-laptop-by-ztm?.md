@@ -112,7 +112,7 @@ admin@localhost:~$ pipy ztm-main/agent/main.js
 
 7. On home Linux, connect ztm-agent to ztm-hub:
 ~~~
-admin@localhost:~$ curl -s localhost:7777/api/meshes/home-office -d '{"agent":{"name":"home"}, "bootstraps":["localhost:8888"]}'
+admin@localhost:~$ curl -s localhost:7777/api/meshes/home-office -d '{"agent":{"name":"home"}, "bootstraps":["52.53.170.7:8888"]}'
 {"connected":false,"errors":[{"time":"2024-04-28T15:16:07.965Z","message":"Missing CA certificate"},{"time":"2024-04-28T15:16:07.965Z","message":"Missing agent certificate"},{"time":"2024-04-28T15:16:07.965Z","message":"Missing agent private key"}],"name":"home-office","ca":"","agent":{"name":"home","id":"498135ce-8342-4dca-a03e-92e3aa23d03a"},"bootstraps":["localhost:8888"]}
 ~~~
 
@@ -234,7 +234,6 @@ Then POST cert and verify result:
 admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office/agent/certificate --data-binary @cert.txt
 -----BEGIN CERTIFICATE-----MIICozCCAYsCFHEHnPMKtDjxOlKPCmWH0GpgokfEMA0GCSqGSIb3DQEBCwUAMA0xCzAJBgNVBAMMAmNhMB4XDTI0MDQyODE1NDIxMVoXDTI1MDQyODE1NDIxMVowDzENMAsGA1UEAwwEcm9vdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMAOxLZF6BtQc20lgCJsQcsOjOrlefKPNvAQOi80Xi00N73GhWvNXantHCsCfsLpw5C8RI3R/rznoi4pcXSxvJubLTGtld+DZk9Ted5Lo7ffHRc2Ap+F9JkBiQer86MOQWj0fuwXU2AQLdKKdJBBP8J59mQtzvF+Q6agzSFuDVMxYZFZ9QImAiKohR0pFMUYy3U80GzPmyuT6wb7KQJ5A0e5SRJpjKK9sEHarVqbcPHnXnuNQ6BDjziyUDmhwSz+EtFgF3Rn7tiQ+ductVWb+TgsBZK39eAT02djRL5YNcHJbV6eRtVnNMSWHC3EU2OQBpn538VtQcBKUVVDBbI8tB0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEANxdDeyMk9btn1zANvj+SwSUJw3t30HEZi24IbsgzGpODapxBi4F9toQIdPLKpN7wdioeyp4Ep+XQNpJ43kQSGrNc2v3Y9GhEbXHzbz7oXpmFstZog4ajaGbjIfeO1Ly6x/5QraAOMJmsgzxywYsbQgDhZ0JkwCmIoRR4y0DgJdOBxjEUcTZJV0LGgQpz/lNjhVLa2AuQohW13NKPMCzphY71BAG+q6aqQQL1672UlinnKH3GswUdtjdo0tfOLe24Xe9cgCO7Izs6Y4AMRvF7gN37dhaqO8NaZBOGu7q9HIvrQpX6YX7p9ZPNzWkkm/Bihi1jPePgHSpSsbLJ2TRDbA==-----END CERTIFICATE-----admin@ip-172-31-15-74:~$
 admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office | jq
-admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office | jq
 {
   "connected": true,
   "errors": [],
@@ -246,7 +245,37 @@ admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office | jq
     "certificate": "-----BEGIN CERTIFICATE-----\nMIICozCCAYsCFHEHnPMKtDjxOlKPCmWH0GpgokfEMA0GCSqGSIb3DQEBCwUAMA0x\nCzAJBgNVBAMMAmNhMB4XDTI0MDQyODE1NDIxMVoXDTI1MDQyODE1NDIxMVowDzEN\nMAsGA1UEAwwEcm9vdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMAO\nxLZF6BtQc20lgCJsQcsOjOrlefKPNvAQOi80Xi00N73GhWvNXantHCsCfsLpw5C8\nRI3R/rznoi4pcXSxvJubLTGtld+DZk9Ted5Lo7ffHRc2Ap+F9JkBiQer86MOQWj0\nfuwXU2AQLdKKdJBBP8J59mQtzvF+Q6agzSFuDVMxYZFZ9QImAiKohR0pFMUYy3U8\n0GzPmyuT6wb7KQJ5A0e5SRJpjKK9sEHarVqbcPHnXnuNQ6BDjziyUDmhwSz+EtFg\nF3Rn7tiQ+ductVWb+TgsBZK39eAT02djRL5YNcHJbV6eRtVnNMSWHC3EU2OQBpn5\n38VtQcBKUVVDBbI8tB0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEANxdDeyMk9btn\n1zANvj+SwSUJw3t30HEZi24IbsgzGpODapxBi4F9toQIdPLKpN7wdioeyp4Ep+XQ\nNpJ43kQSGrNc2v3Y9GhEbXHzbz7oXpmFstZog4ajaGbjIfeO1Ly6x/5QraAOMJms\ngzxywYsbQgDhZ0JkwCmIoRR4y0DgJdOBxjEUcTZJV0LGgQpz/lNjhVLa2AuQohW1\n3NKPMCzphY71BAG+q6aqQQL1672UlinnKH3GswUdtjdo0tfOLe24Xe9cgCO7Izs6\nY4AMRvF7gN37dhaqO8NaZBOGu7q9HIvrQpX6YX7p9ZPNzWkkm/Bihi1jPePgHSpS\nsbLJ2TRDbA==\n-----END CERTIFICATE-----\n"
   },
   "bootstraps": [
-    "localhost:8888"
+    "52.53.170.7:8888"
+  ]
+}
+~~~
+
+10. Reference to #5~#9 steps, setup ztm-agent on office laptop, like this :
+~~~
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home -d '{"agent":{"name":"office"},"bootstraps":["52.53.170.7:8888"]}'
+
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/ca --data-binary @ca.txt
+
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/agent/key --data-binary @private-key.txt
+
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home/agent/certificate --data-binary @cert.txt
+~~~
+
+And verify result : 
+~~~
+caishu@caishu-macair4 ~ % curl -s localhost:7777/api/meshes/office-home | jq
+{
+  "connected": false,
+  "errors": [],
+  "name": "office-home",
+  "ca": "-----BEGIN CERTIFICATE-----\nMIICoTCCAYkCFCdOGkhKqO7ZpAR3/8dgyIAZ89mLMA0GCSqGSIb3DQEBCwUAMA0x\nCzAJBgNVBAMMAmNhMB4XDTI0MDQyODE0MzgwMloXDTI1MDQyODE0MzgwMlowDTEL\nMAkGA1UEAwwCY2EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCeqgZt\n4tlY0hqwEWUO2UWoq/u5uO73TCRCjE/KDtHcOK0WKys9R+SpiQvu+k6WDS5bI1Ri\naT3rIui1W3OceFWDSFhz/gmuCtoBhk32iOqXIF2eVdeTwG8uMmvLi5iOwyYOKQ9j\n8Idla+aT5W9FOznjy/Br/2RJTrrCZBjSAGkPn5wi+XxBrJTOnctyGKE/clQcdlsN\n8uRKur2LepAfxgIPts6msRQsktSyTMMgGVYYSgWT9iwc2qRSXZpmKyZdy6izFgIP\n6dHtKo7ewLNPTN2ForSWSmoPuHhcYltZIz56zcDnO9r4R8pNvdIE2230nGvbWRbX\nDrQvQSnG+SHcC47FAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAFCEecdesV8CGiJo\n3tMNsnyq/XY6UnqV4fxF7/C1/4nzDup9amrM09DMJ1ZizL2dXEO2nQKuNx7QNJoT\nJ1gPM0MvmDrso3k7xdjf6s5cYWbEezJEB2PHkcY/Z/ujCn7ZtUhoWyMM1qbVFMvS\nwb0OfX7uE40U//2L2t0laYmZXjZoEFQEAc28+wy460HkMXS2y/Lwjoa/ik0GMZ+K\nIT5K9CRjO9Jrfb0jLEdXUqC2kTt6VRC5onT7uGm+yzfJDD5Q0zTzQGX92Fhge0hT\n0eAzQNxV48xuB1jbYzgaATwKl8hmmON5rDv3v3qx3sQeW4rgj9qCed1vwk4amYzW\nVo9wBzs=\n-----END CERTIFICATE-----\n",
+  "agent": {
+    "name": "office",
+    "id": "7900b5a5-a744-4019-b7d7-2966e3d7a68d",
+    "certificate": "-----BEGIN CERTIFICATE-----\nMIICozCCAYsCFA+1FLFq8LtUZESJLUPctfBcz5p+MA0GCSqGSIb3DQEBCwUAMA0x\nCzAJBgNVBAMMAmNhMB4XDTI0MDQyOTAyMzMyNloXDTI1MDQyOTAyMzMyNlowDzEN\nMAsGA1UEAwwEaG9tZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMx2\n71Jw/PUIEWwiWoVKTrX+z8BxVyJadmRSx55NJXUy8lVVrjITcWNV9LQXFFX52rg4\nw9oi7NxjNd7/JE4bjX1adHl7eHrV+xvc3HYmTiaPtD5Y/CkvGp6JjMvy/LNL8e89\nfHfk/Yy206SpjXKRf1TkG3cpyeGA4BtJq8KbwSOIUcizsxodODj5EsFUrkQPYtso\nYwvj2JEbIu/CZOCAvsxVmQ8XLwIJt53mU3hhgNS7U6pCHX0mJWe/wKL9hdH9ujRk\n792leIH6eeiBUr4FTww0jzBQtH4PiL2QeBAi0x6mD1QeIHKXYVPuivU7A0+P8OKK\nOmmc7acOBtrYUwmGjEsCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAAeoIn4ZF97PR\nT9rG8UR0mjEVU/9qIRI/0amqq521kWtT7x0ep7WpjFYlx7c8VkzJSh3O//uET1qg\n8lY9nI4vkg1Vzkwup8UgU5OMIxwiMBS6HXokuQHuxhThNwW/tQU4i4QVu2+SxXW2\nNt4JNvPPOM2Wz3/ec+mg09mgcnzJkhm9tM423FEa9vCZIBY/obR9ASkGRgS1K91h\nx+GhuDBWNU72oeUcZYtLSgeuUjKhx7UggVBiRAW+ARjy1XPifbj7rt8mjmAhA8U0\nFSOrvW+/yxutLNYr2/r+TktWXPDiFo1zB32qDyOUPyH2gkSXpzRDLA2mZnp767Mr\nsubG5+Bm8w==\n-----END CERTIFICATE-----\n"
+  },
+  "bootstraps": [
+    "52.53.170.7:8888"
   ]
 }
 ~~~
