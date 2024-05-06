@@ -27,7 +27,7 @@ To summarize, when A(EP) and B(EP) need to communicate, they first connect to th
 Based on this principle, let's look at the following example to further understand how ZTM works. A user has an ssh service (sshd) running on the company network, and the user wants to access this ssh service from home. The following actions need to be done:
 1. deploy a ZTM EP within the office network, EP-Office
 2. deploy a ZTM EP at home, EP-Home
-3. deploy a Hub in a location that is commonly accessible from the office and home (e.g., a public cloud host)
+3. deploy a ZTM Hub in a location that is commonly accessible from the office and home (e.g., a public cloud host)
 4. EP-Office and EP-Home are connected to the Hub.
 5. EP-Office registers a sshd service to the Hub.
 6. EP-Home maps the service to a local port.
