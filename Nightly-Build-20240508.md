@@ -5,6 +5,6 @@ pipy repo://ztm/hub
 pipy repo://ztmca 
 ~~~
 
-Attached files a pre-built executable files for quick access.
+Attached files are pre-built executable files for quick access.
 [pipy-ztm-linux.zip](https://github.com/flomesh-io/ztm/files/15249935/pipy-ztm-linux.zip)
 [pipy-ztm-win.zip](https://github.com/flomesh-io/ztm/files/15249950/pipy-ztm-win.zip)
