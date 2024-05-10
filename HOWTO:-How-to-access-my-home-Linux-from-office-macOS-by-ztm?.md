@@ -54,6 +54,8 @@ $ ./main.js
 ```
 
 * Run `Hub` service.
+[adduser.sh.zip](https://github.com/flomesh-io/ztm/files/15270983/adduser.sh.zip)
+
 
 ```shell
 $ cd ~/ztm/hub
