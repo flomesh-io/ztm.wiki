@@ -5,12 +5,6 @@ Here's the step by step quick start docs. Since more features are emerging, plea
 
 ## Prepare
 
-* Clone this repo.
-
-```shell
-$ git clone https://github.com/flomesh-io/ztm.git
-```
-
 * Download the latest App that suits your computor/laptop.
 
 ```
