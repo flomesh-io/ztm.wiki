@@ -35,7 +35,7 @@ admin@ip-172-31-15-74:~$ pipy socks.js
 So, the whole process is roughly as follows:
 1. Deploy the ztm hub in the public cloud. https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#deploy-the-ztm-hub
 
-2. deploy and start a ztm agent on the office computer, we call it agent-office. you can refer to https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from- for the process. office-macOS-by-ztm%3F#join-the-mesh
+2. deploy and start a ztm agent on the office computer, we call it agent-office. you can refer to https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#join-the-mesh
 
 3. Start the socks service on the office computer, listening on port 9090.
 
@@ -61,9 +61,9 @@ admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office/endpoints
 ]
 ~~~
 
-5. Start a ztm agent on your home computer, which we call agent-home. The process can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office- macOS-by-ztm%3F#join-the-mesh
+5. Start a ztm agent on your home computer, which we call agent-home. The process can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#join-the-mesh
 
-6. Configure ztm port 19090 on agent-home to point to the socks service of agent-office. The configuration process can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#create-local-port- for-accessing . The result of the configuration is as follows:
+6. Configure ztm port 19090 on agent-home to point to the socks service of agent-office. The configuration process can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#create-local-port-for-accessing . The result of the configuration is as follows:
 ~~~bash
 caishu@caishu-macair4 ztm % curl -s localhost:7777/api/meshes/office-home/endpoints/7900b5a5-a744-4019-b7d7-2966e3d7a68d/ports | jq
 [
