@@ -6,7 +6,7 @@ I can access my company's internal OA system from my office computer, the OA sys
 ### General
 There are similarities between this scenario and https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F, but the differences are mainly in the fact that this scenario uses the https service and it uses a domain name for access. Most applications that use domains, such as OA, have CORS restrictions and usually have some kind of domain-based autohopping, such as SSO, which makes it impossible to simply use “port mapping”. The common way is like this: deploy a socks proxy on the application side, then use a browser that supports “Proxy DNS” on the client side, such as firefox; then map the port of this socks proxy to the client side using ztm. The topology looks like this:
 
-<img width="1211" alt="topology" src="https://github.com/flomesh-io/ztm/assets/22153456/d75945e4-55c6-4c61-9f79-c8904ae4a4f1">
+<img width="1211" alt="topology" src="https://github.com/flomesh-io/ztm/assets/22153456/df8b6246-332f-4b55-a36e-9caeb5d22b99">
 
 There are many ways to run a socks service in the office, such as running squid, but here's an easier way. ztm is built on top of pipy, which supports the socks protocol, so you can start the simplest socks proxy on your office computer with the following script:
 ~~~JavaScript
