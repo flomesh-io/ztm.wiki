@@ -6,8 +6,7 @@ I can access my company's internal OA system from my office computer, the OA sys
 ### General
 There are similarities between this scenario and https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F, but the differences are mainly in the fact that this scenario uses the https service and it uses a domain name for access. Most applications that use domains, such as OA, have CORS restrictions and usually have some kind of domain-based autohopping, such as SSO, which makes it impossible to simply use “port mapping”. The common way is like this: deploy a socks proxy on the application side, then use a browser that supports “Proxy DNS” on the client side, such as firefox; then map the port of this socks proxy to the client side using ztm. The topology looks like this:
 
-
-<img width=“1211” alt=“topology” src=“https://github.com/flomesh-io/ztm-draft/assets/22153456/c3fac754-c6fe-4a32-b1d3-4de87fbc6130”>
+<img width="1211" alt="topology" src="https://github.com/flomesh-io/ztm/assets/22153456/d75945e4-55c6-4c61-9f79-c8904ae4a4f1">
 
 There are many ways to run a socks service in the office, such as running squid, but here's an easier way. ztm is built on top of pipy, which supports the socks protocol, so you can start the simplest socks proxy on your office computer with the following script:
 ~~~JavaScript
@@ -84,6 +83,7 @@ caishu@caishu-macair4 ztm % curl -s localhost:7777/api/meshes/office-home/endpoi
 ~~~
 
 7. Configure the socks proxy in your home computer, for example, this is how I configure it in firefox:
-<img width=“1432” alt=“firefox socks proxy settings” src="https://github.com/flomesh-io/ztm-draft/assets/22153456/b49eb084-fb97-49c5- b28d-5650f2ce3b61">
+
+<img width="1432" alt="Firefox with socks" src="https://github.com/flomesh-io/ztm/assets/22153456/8b3db823-8541-421b-aeca-9268761219a2">
 
 After finishing the configuration, you can access the OA system in your office by typing https://oa.abc-company.internal in firefox.
