@@ -33,13 +33,13 @@ admin@ip-172-31-15-74:~$ pipy socks.js
 ~~~
 
 So, the whole process is roughly as follows:
-1. Deploy the ztm hub in the public cloud. https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F# deploy-the-ztm-hub
+1. Deploy the ztm hub in the public cloud. https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#deploy-the-ztm-hub
 
 2. deploy and start a ztm agent on the office computer, we call it agent-office. you can refer to https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from- for the process. office-macOS-by-ztm%3F#join-the-mesh
 
 3. Start the socks service on the office computer, listening on port 9090.
 
-4. Configure the socks service on the office computer agent-office, the procedure can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by -ztm%3F#expose-your-first-service . Verify the result:
+4. Configure the socks service on the office computer agent-office, the procedure can be found at https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F#expose-your-first-service . Verify the result:
 ~~~bash
 admin@ip-172-31-15-74:~$ curl -s localhost:7777/api/meshes/home-office/endpoints/498135ce-8342-4dca-a03e-92e3aa23d03a/services | jq
 [
