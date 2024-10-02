@@ -158,7 +158,7 @@ Copy a file to the ***~/ztmCloud/users/root/** directory, then click “users”
 
 You can see the status of the copied sample.mp4 file is “New”. Right click on the sample.mp4 file and select “Upload”. Note that the file itself is not uploaded, it's still on MacOS locally; however, the metadata of the file, such as filename, size, hash value, etc. are uploaded to the ZTM Hub, so that other ZTM clients can “see” the file. After the upload is complete, you can see that the status is no longer “New”.
 
-After the upload is complete, you can see that the status is no longer “New”. [13](https://github.com/user-attachments/assets/a9b9ff89-7867-440f-992f-dc6ec6f04c56)
+![13](https://github.com/user-attachments/assets/a9b9ff89-7867-440f-992f-dc6ec6f04c56)
 
 Now, the file sample.mp4 has been “shared”, and we will show you how to download it on your iPhone later. In CLI mode, you can do the following, which is equivalent to the GUI operation:
 
