@@ -202,8 +202,6 @@ The current iOS version of ZTM App is still in internal testing on TestFlight an
 
 4. Click sample.mp4 file, select “Download” in the popup menu, you can see the progress bar of download; the download will be finished soon, you can see that the status of sample.mp4 is no longer missing, which means that the file has been downloaded to the local area:
 
-This means that the file has been downloaded locally: 
-
 ![22](https://github.com/user-attachments/assets/e81094b9-f0a3-4ec6-adfa-d3f49d97868a)
 
 ![23](https://github.com/user-attachments/assets/0806213b-efe3-4c54-8081-138126523c36)
