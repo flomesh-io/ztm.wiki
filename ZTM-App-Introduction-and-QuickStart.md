@@ -1,26 +1,31 @@
-ZTM App is a cross-platform application that can run on iOS, MacOS, Windows, Linux, and Android. ZTM App enables interactive graphical operation of ZTM-related functions, including configuration management and application functions, when connected to ZTM Hub. Specifically, it includes registering to ZTM Hub, viewing the list of registered End Points on ZTM Hub, viewing logs, and operating ZTM MiniApp. ZTM MiniApp is a small program used to extend the functionality of ZTM in the application domain, and these gadgets provide a variety of functions, such as remote desktop sharing, file sharing, intranet web access, and so on.
+ZTM App is a cross-platform application that can run on iOS, MacOS, Windows, Linux, and Android. ZTM App enables interactive graphical operation of ZTM-related functions, including configuration management and application functions, connect to ZTM Hub, etc. Specifically, it includes registering to ZTM Hub, viewing the list of registered End Points on ZTM Hub, viewing logs, and operating ZTM MiniApp. ZTM MiniApp is a small program used to extend the functionality of ZTM in the application domain, and these gadgets provide a variety of functions, such as remote desktop sharing, file sharing, intranet web access, and so on.
 
-The following demonstrates how to build a ZTM environment from scratch, including a ZTM Hub running on aws cloud, and a ZTM App running on iphone and a ZTM App running on macOS, and share video files from iphone to macOS.
+The following demonstrates how to build a ZTM environment from scratch, including a ZTM Hub running on aws cloud, and a ZTM App running on iphone and a ZTM App running on macOS, and share video files from macOS to iphone.
 
 ## Step 1: Deploy ZTM Hub
 
 Users can choose to deploy ZTM Hub by themselves, or start and run ZTM Hub directly from the AMI of aws marketplace. in this demo, we use the way to run ZTM Hub directly from the AMI of aws marketplace.
 
-1. Login to the aws console and select Create EC2. 2.
+1. Login to the aws console and select Create EC2
 
-2. On the create page, select the AMI step and enter “ztm”.
-! [1](https://github.com/user-attachments/assets/bd3b6de7-6444-4929-bb77-311599a1b20d)
+2. On the create page, select the AMI step and enter "ztm"
 
-3. After enter, select “ZTM HomeConnect” !
-Enter “ZTM HomeConnect” ! [2](https://github.com/user-attachments/assets/baa6c33a-c29a-493e-a28c-b3778a0047cb)
+![1](https://github.com/user-attachments/assets/bd3b6de7-6444-4929-bb77-311599a1b20d)
 
-4. Select “Subscribe Now” !
-Select “Subscribe Now” ! [3](https://github.com/user-attachments/assets/8c938f1d-c5e9-410d-9a84-6265aa8d2415)
+3. After enter, select “ZTM HomeConnect”
 
-5. Leave the other default settings untouched and click “Launch Instance” to start EC2.
-Leave the other default settings untouched and click “Launch Instance” to start EC2! [4](https://github.com/user-attachments/assets/0ea5a617-4a9f-46bc-8d65-359dd3a5f1b3)
+![2](https://github.com/user-attachments/assets/baa6c33a-c29a-493e-a28c-b3778a0047cb)
+
+4. Select “Subscribe Now”
+
+![3](https://github.com/user-attachments/assets/8c938f1d-c5e9-410d-9a84-6265aa8d2415)
+
+5. Leave the other default settings untouched and click “Launch Instance” to start EC2
+
+![4](https://github.com/user-attachments/assets/0ea5a617-4a9f-46bc-8d65-359dd3a5f1b3)
 
 6. After EC2 starts, copy the /root/.ztm/ztm-permit.json file from EC2 and save it to a file. Note that this file needs to be kept private, it contains the key to connect to the ZTM Hub (it's very dangerous to try to post the contents to the wiki like I did)
+
 ~~~bash
 caishu@caishu-macair4 pipy % ssh -i ~/.ssh/us-ca.pem ubuntu@54.183.136.214
 Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-1016-aws x86_64)
@@ -61,12 +66,17 @@ root@ip-172-31-29-4:~# cat ~/.ztm/ztm-permit.json
 ### Step 2: Install the macOS ZTM App
 
 ### Install ZTM App 
+
 ZTM provides 3 installation media and modes:
+
 1. ztm-aio (all-in-one), which is a command line executable. You can download it now from the ztm release page, for example, I downloaded this one https://github.com/flomesh-io/ztm/releases/download/v0.3.0/ztm-aio-v0.3.0-macos-arm64.tar.gz . For those familiar with Unix/Linux command line operations, this package provides a Linux-like experience.
-2. brew installer. MacOS users who are familiar with brew can install ztm with the command brew install flomesh-io/ztm/ztm.
+
+2. brew installer. MacOS users who are familiar with ***brew*** can install ztm with the command "brew install flomesh-io/ztm/ztm"
+
 3. ztm-app, a GUI installer for MacOS users familiar with dmg installations. Again, the installation media is on the release's download page. We're in the process of getting the dmg installer up on the App Store, which takes some process and time
 
 In this example, I'm taking the second approach, using a brew install, which is a very simple process:
+
 ~~~bash
 caishu@caishu-macair4 ztm % brew search ztm
 ==> Formulae
@@ -92,6 +102,7 @@ Removing: /Users/caishu/Library/Caches/Homebrew/ztm-0.2.0.arm64_sonoma.bottle.ta
 ~~~
 
 ### Start ZTM App (Aka 'ztm agent')
+
 ~~~bash
 caishu@caishu-macair4 ztm % ztm run agent
 2024-10-02 10:26:21.786 [INF] [listener] Listening on TCP port 7777 at 127.0.0.1
@@ -99,24 +110,30 @@ caishu@caishu-macair4 ztm % ztm run agent
 
 ### Open the GUI console 
 Open http://127.0.0.1:7777/ in your browser to access the ZTM App using the GUI:
-! [6](https://github.com/user-attachments/assets/0a758acf-f429-46c6-af65-3dd3bee62a57)
+
+![6](https://github.com/user-attachments/assets/0a758acf-f429-46c6-af65-3dd3bee62a57)
 
 Inside ZTM App, all operations can be done in GUI mode or CLI mode. For those who prefer CLI mode, you can try to execute the following command in another term window:
+
 ~~~bash
 caishu@caishu-macair4 ztm % ztm get mesh
 NAME JOINED AS USER HUBS STATUS
 ~~~
- *** In this tutorial, we will introduce equivalent CLI commands for each operation performed through the GUI. However, for the user, it is sufficient to use either the GUI or the CLI***.
+
+ ***In this tutorial, we will introduce equivalent CLI commands for each operation performed through the GUI. However, for the user, it is sufficient to use either the GUI or the CLI***.
 
 ### Connect to the ZTM Hub
+
 Click “Join Mesh” in the browser's console, then enter the mesh name and the current agent's name (you can use any name you want), click the pencil icon in the “Permit” field and enter the content of the json of the permissions recorded during the deployment of the ZTM Hub.
-! [7](https://github.com/user-attachments/assets/77553584-a424-4a7e-b238-e43dba25ddfe)
+
+![7](https://github.com/user-attachments/assets/77553584-a424-4a7e-b238-e43dba25ddfe)
 
 Click “OK”, click “Save”, then you can see in the console that you have connected to the ZTM Hub.
 
-! [8](https://github.com/user-attachments/assets/72dd1b25-cc21-4345-81f2-6ae9ffa89016)
+![8](https://github.com/user-attachments/assets/72dd1b25-cc21-4345-81f2-6ae9ffa89016)
 
  ***The CLI can be used to connect to a ZTM Hub with the following commands, which are equivalent to the GUI operations described above***.
+
 ~~~bash
 ztm join ztm-demo --as cai-macair --permit ztm-permit.json
 ~~~
@@ -127,21 +144,24 @@ There are several Mini-Apps built into the ZTM App, and one of them, called Clou
 
 In the web console of your browser, click on the “App” menu on the left, then click on “Cloud”:
 
-Click on the “App” menu on the left, then click on “Cloud”. [9](https://github.com/user-attachments/assets/f3d72212-4c89-43da-9b27-d848990602c7)
+Click on the “App” menu on the left, then click on “Cloud”. 
+
+![9](https://github.com/user-attachments/assets/f3d72212-4c89-43da-9b27-d848990602c7)
 
 Copy a file to the ***~/ztmCloud/users/root/** directory, then click “users” and “root” in the browser console to see the copied file:
 
-! [10](https://github.com/user-attachments/assets/78d2ec91-2828-4958-ad99-932aab2a9b9e)
+![10](https://github.com/user-attachments/assets/78d2ec91-2828-4958-ad99-932aab2a9b9e)
 
-! [11](https://github.com/user-attachments/assets/9cf36c46-caa5-4eae-a323-d31f8bc9579d)
+![11](https://github.com/user-attachments/assets/9cf36c46-caa5-4eae-a323-d31f8bc9579d)
 
-! [12](https://github.com/user-attachments/assets/7384d85c-9337-41f8-8c16-19a7c70a459b)
+![12](https://github.com/user-attachments/assets/7384d85c-9337-41f8-8c16-19a7c70a459b)
 
 You can see the status of the copied sample.mp4 file is “New”. Right click on the sample.mp4 file and select “Upload”. Note that the file itself is not uploaded, it's still on MacOS locally; however, the metadata of the file, such as filename, size, hash value, etc. are uploaded to the ZTM Hub, so that other ZTM clients can “see” the file. After the upload is complete, you can see that the status is no longer “New”.
 
 After the upload is complete, you can see that the status is no longer “New”. [13](https://github.com/user-attachments/assets/a9b9ff89-7867-440f-992f-dc6ec6f04c56)
 
 Now, the file sample.mp4 has been “shared”, and we will show you how to download it on your iPhone later. In CLI mode, you can do the following, which is equivalent to the GUI operation:
+
 ~~~bash
 caishu@caishu-macair4 ztm % cp ~/Downloads/sample.mp4 ~/ztmCloud/users/root/
 caishu@caishu-macair4 ztm % ztm cloud ls /users/root
@@ -152,47 +172,50 @@ File uploaded: /users/root/sample.mp4
 caishu@caishu-macair4 ztm % ztm cloud ls /users/root
 NAME STATE SIZE DATE SOURCES SHARED
 sample.MP4 synced 2186317 Sun Sep 29 06:56:32 2024 1 -
-~~~ztm cloud /users/root NAME STATE SIZE DATE SOURCES SHARED
+~~~
 
 ## Step 3: Install ios ZTM App and download sample.mp4 from macOS
 
 The current iOS version of ZTM App is still in internal testing on TestFlight and will be officially available on the App Store soon. Below we demonstrate installing ZTM App from TestFlight, connecting to ZTM Hub and downloading the file from MacOS.
 
-1. Open TestFlight, you can see the installation option of ZTM App, click “Install”: !
+1. Open TestFlight, you can see the installation option of ZTM App, click “Install”: 
 
-! [14](https://github.com/user-attachments/assets/fa83f18a-81cb-4c28-818b-879b74e3e3a6)
+![14](https://github.com/user-attachments/assets/fa83f18a-81cb-4c28-818b-879b74e3e3a6)
 
-2. After installation, open the ZTM App, the first time you run it, it will ask for permissions, the “location” permission does not actually use the location information, but to keep the app running in the background. Similar to the MacOS version of ZTM App, the first step is “Join Mesh”: !
+2. After installation, open the ZTM App, the first time you run it, it will ask for permissions, the “location” permission does not actually use the location information, but to keep the app running in the background. Similar to the MacOS version of ZTM App, the first step is “Join Mesh”: 
 
-! [15](https://github.com/user-attachments/assets/1f968102-ace6-4c1f-b69b-3189b8cf0db3)
+![15](https://github.com/user-attachments/assets/1f968102-ace6-4c1f-b69b-3189b8cf0db3)
 
-! [16](https://github.com/user-attachments/assets/196762a0-72d7-4ce6-aa36-a37ab803153c)
+![16](https://github.com/user-attachments/assets/196762a0-72d7-4ce6-aa36-a37ab803153c)
 
-! [17](https://github.com/user-attachments/assets/64813316-eeac-4196-96d3-9bb86bf38107)
+![17](https://github.com/user-attachments/assets/64813316-eeac-4196-96d3-9bb86bf38107)
 
 3. After confirming the connection to ZTM Hub, select “Cloud” from the bottom menu “Apps”. Click on the users and root directories, and finally we can see samples.mp4 with the status of missing, which means that this file has not been downloaded on the iPhone:
 
-! [18](https://github.com/user-attachments/assets/ba5c1459-a504-4c68-9560-0ea78de06296)
+![18](https://github.com/user-attachments/assets/ba5c1459-a504-4c68-9560-0ea78de06296)
 
-! [19](https://github.com/user-attachments/assets/9ae6c002-8781-42b1-aa9e-3d379fdd81a7)
+![19](https://github.com/user-attachments/assets/9ae6c002-8781-42b1-aa9e-3d379fdd81a7)
 
-! [20](https://github.com/user-attachments/assets/2ea390b5-9c05-4d47-a2b3-5e3558615987)
+![20](https://github.com/user-attachments/assets/2ea390b5-9c05-4d47-a2b3-5e3558615987)
 
-! [21](https://github.com/user-attachments/assets/07513482-cec4-4cd3-a06a-60a828474191)
+![21](https://github.com/user-attachments/assets/07513482-cec4-4cd3-a06a-60a828474191)
 
 4. Click sample.mp4 file, select “Download” in the popup menu, you can see the progress bar of download; the download will be finished soon, you can see that the status of sample.mp4 is no longer missing, which means that the file has been downloaded to the local area:
 
-This means that the file has been downloaded locally: ! [22](https://github.com/user-attachments/assets/e81094b9-f0a3-4ec6-adfa-d3f49d97868a)
+This means that the file has been downloaded locally: 
 
-! [23](https://github.com/user-attachments/assets/0806213b-efe3-4c54-8081-138126523c36)
+![22](https://github.com/user-attachments/assets/e81094b9-f0a3-4ec6-adfa-d3f49d97868a)
+
+![23](https://github.com/user-attachments/assets/0806213b-efe3-4c54-8081-138126523c36)
 
 5. In the iPhone's file browser, you can see the “ztm” folder in “My iPhone”, and in the ztmCloud/users/root directory, you can see the sample.mp4 file downloaded from macOS:
 
-! [24](https://github.com/user-attachments/assets/a07e6280-f72d-4b6a-8dc1-82dbcb32ffe6)
+![24](https://github.com/user-attachments/assets/a07e6280-f72d-4b6a-8dc1-82dbcb32ffe6)
 
  ***Downloading the file using the CLI***
 
 ios doesn't provide a TERM, so we use a Linux node to connect to the ZTM Hub and use the CLI to download this sample.mp4 from the share, refer to the procedure below:
+
 ~~~bash
 root@ip-172-31-17-110:~# ztm cloud ls /users/root
 NAME STATE SIZE DATE SOURCES SHARED
