@@ -349,5 +349,5 @@ Combining OpenClaw multi-agent architecture with ZTM Chat creates a powerful AI 
 This architecture removes the constraints of public chat platforms and unlocks a production-grade environment for advanced agent orchestration.
 
 
-<img width="800" height="600" alt="ztm-chat-for-openclaw-multi-agents-demo" src="https://github.com/user-attachments/assets/f8c23e1d-47d6-401b-9f7c-ac5de2802d9e" />
+<img width="800" height="450" alt="ztm-chat-for-openclaw-multi-agents-demo" src="https://github.com/user-attachments/assets/f8c23e1d-47d6-401b-9f7c-ac5de2802d9e" />
 
